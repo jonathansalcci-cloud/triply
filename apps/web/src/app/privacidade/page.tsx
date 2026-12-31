@@ -17,9 +17,13 @@ export const metadata: Metadata = { title: "Política de privacidade" };
 const blocks = parseMarkdown(readFileSync(path.join(process.cwd(), "content", "privacidade.md"), "utf8"));
 
 // Campos a preencher ([colchetes]) não vão ao ar: em produção, o build falha aqui (e a página também).
+// A mensagem diz o que fazer: preencher, ou marcar o deploy como site de teste.
 const pending = [...findPlaceholders(blocks), ...(PRIVACY_EMAIL.includes("[") ? ["PRIVACY_EMAIL em lib/legal.ts"] : [])];
 if (pending.length > 0 && isProductionDeploy()) {
-  throw new Error(`Política de privacidade com campos a preencher: ${pending.join(", ")}`);
+  throw new Error(
+    `Política de privacidade com campos a preencher: ${pending.join(", ")}. ` +
+      "Preencha antes de lançar. Site de teste? Defina APP_ENV=teste na Vercel (docs/06 §8.4).",
+  );
 }
 
 export default function PrivacyPolicyPage() {
