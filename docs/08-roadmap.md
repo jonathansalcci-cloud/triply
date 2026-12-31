@@ -61,9 +61,9 @@ Assinaturas, planos, analytics com consentimento, pentest, otimização de custo
 ## 4. Depende de você ou de terceiros
 | Item | Responsável | Quando |
 |---|---|---|
-| Repositório GitHub privado | Você (ou autoriza a criação) | Antes da Fase 1 |
+| Repositório GitHub: público, por escolha sua (feito em 2026-12-31) | Você (ou autoriza a criação) | Antes da Fase 1 |
 | Nome provisório; depois, marca | Você | Fase 1 (tokens neutros até lá) |
-| Projeto Supabase dedicado | Você autoriza (gratuito em dev) | Fase 1 |
+| Projeto Supabase dedicado (criado em 2026-12-31, em São Paulo) | Você autoriza (gratuito em dev) | Fase 1 |
 | Conta Vercel | Você | Fase 1 (deploy) |
 | E-mail transacional | Você | Fase 1 (antes de convidar testadores) |
 | Chave Anthropic (e OpenAI para benchmark) | Você | Fase 2 |

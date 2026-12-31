@@ -118,8 +118,11 @@ Revisão feita a partir da lista "20 coisas para nenhum hacker invadir o seu app
 | 20 | Alerta de algo estranho | Feito | Eventos de segurança em JSON no log. Graves vão ao webhook (`SECURITY_ALERT_WEBHOOK_URL`), um por tipo a cada 10 min. Trilha no banco |
 
 ### 8.1 Configuração do Supabase (ao criar o projeto)
-- [ ] Projeto em São Paulo (`sa-east-1`).
-- [ ] Senha do banco gerada (32+ caracteres), guardada no gerenciador de senhas.
+Projeto `triply` criado em 2026-12-31, com as 5 migrações de `supabase/migrations`. No histórico do Supabase, os nomes batem com os arquivos; as versões têm a data do dia. Antes de usar `supabase db push`, alinhar com `supabase migration repair`.
+
+- [x] Projeto em São Paulo (`sa-east-1`).
+- [x] Isolamento conferido no banco real (2026-12-31): permissões de `anon` e `authenticated` iguais às das migrações; duas pessoas de teste, 13 verificações (B não vê, não altera e não apaga nada de A; sem login, só as moedas). Tudo desfeito no fim.
+- [ ] Senha do banco gerada (32+ caracteres), guardada no gerenciador de senhas. Hoje: gerada pelo Supabase na criação, ninguém viu, o app não usa. Para conectar direto ao banco, gerar outra no painel e guardar.
 - [ ] Network Restrictions: conexão direta ao Postgres só de IPs autorizados. SSL obrigatório.
 - [ ] Auth → expiração do link mágico (OTP) em 900 s (15 min).
 - [ ] Auth → limites de taxa no padrão ou menores.
@@ -129,10 +132,10 @@ Revisão feita a partir da lista "20 coisas para nenhum hacker invadir o seu app
 - [ ] Auth → Audit Logs: desligar "Write audit logs to the database". Ligado, `auth.audit_log_entries` guarda o histórico de login sem prazo, até de contas apagadas.
 - [ ] Auth → "Secure email change" ligado.
 - [ ] Auth → provedores: só e-mail e Google. Telefone, anônimo e outros desligados.
-- [ ] JWT signing keys assimétricas.
-- [ ] API: só o schema `public` exposto. Desligar `pg_graphql` se não for usado.
-- [ ] `pg_cron`: `private.purge_security_data()` uma vez por dia. No SQL Editor: `select cron.schedule('triply-limpeza-seguranca', '17 6 * * *', $$select private.purge_security_data()$$);`
-- [ ] Security Advisor sem alertas.
+- [ ] JWT signing keys assimétricas. Pela documentação do Supabase, é o padrão de projetos novos; conferir em JWT Keys.
+- [ ] API: só o schema `public` exposto. `pg_graphql` não está instalado (conferido em 2026-12-31); falta conferir os schemas expostos no painel.
+- [x] `pg_cron`: `private.purge_security_data()` uma vez por dia. Agendado em 2026-12-31 (`triply-limpeza-seguranca`, 06:17 UTC). Comando, para outro projeto: `select cron.schedule('triply-limpeza-seguranca', '17 6 * * *', $$select private.purge_security_data()$$);`
+- [x] Security Advisor revisado em 2026-12-31. Ficam só os esperados: 2 avisos (`accept_trip_invite` e `trip_member_list` são security definer de propósito, conferem a pessoa por dentro e têm testes) e 2 informações (`private.audit_log` e `private.invite_attempts` sem política, logo fechadas).
 
 ### 8.2 Contas com duas etapas (você)
 GitHub · Supabase · Vercel · Google (conta do login social) · provedor de e-mail · registro do domínio · Sentry · gerenciador de senhas. Prefira passkey ou app autenticador; SMS só em último caso.
