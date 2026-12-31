@@ -5,8 +5,8 @@ Na Fase 1, as variáveis públicas do Supabase são opcionais: sem elas, o app a
 
 | Variável | Exposição | Fase | Uso |
 |---|---|---|---|
-| `NEXT_PUBLIC_APP_URL` | Pública | 1 | URL base. Em produção, `https` obrigatório: o build falha com `http` fora do computador local |
-| `APP_ENV` | Servidor (não secreta) | 1 | `production` só na produção. Fora dela, o site pede para não ser indexado. Na Vercel, `VERCEL_ENV` já basta |
+| `NEXT_PUBLIC_APP_URL` | Pública | 1 | URL base. Em produção, `https` obrigatório: o build falha com `http` fora do computador local. Na Vercel é opcional: sem ela, vale o endereço que a Vercel dá (o de produção do projeto, ou o da branch na prévia; `packages/config/src/app-url.ts`). Se nem isso existir, o build na Vercel falha avisando |
+| `APP_ENV` | Servidor (não secreta) | 1 | `production` só na produção. Fora dela, o site pede para não ser indexado. Na Vercel, sem ela, vale `VERCEL_ENV`. Enquanto a política tiver [colchetes], use `teste` na Vercel: o build de produção com [colchetes] falha de propósito |
 | `STAGING_BASIC_AUTH` | **Servidor** | 1 | `usuario:senha` fecha o site de teste. Senha com 16+ caracteres; mais curta deixa o site fechado. Vazia = aberto |
 | `SECURITY_ALERT_WEBHOOK_URL` | **Servidor** | 1 | Webhook `https` (Slack ou Discord) para alertas de segurança. Vazia = só log |
 | `NEXT_PUBLIC_SUPABASE_URL` | Pública | 1 | API do projeto |

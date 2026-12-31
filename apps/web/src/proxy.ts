@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { configuredAppUrl } from "@/lib/app-url";
 import { isProductionDeploy } from "@/lib/deploy";
 import { sessionCookieOptions } from "@/lib/session-cookies";
 import { checkStagingAuth, isCrossSiteWrite } from "@/server/request-guard";
@@ -9,7 +10,7 @@ import { safePath, securityEvent } from "@/server/security-log";
 function contentSecurityPolicy(nonce: string): string {
   const dev = process.env.NODE_ENV !== "production";
   // Só força https quando o app roda em https (um build local em http quebraria os arquivos).
-  const https = (process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith("https://");
+  const https = (configuredAppUrl ?? "").startsWith("https://");
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
@@ -78,7 +79,7 @@ export async function proxy(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (url && key && !prefetch) {
     const supabase = createServerClient(url, key, {
-      cookieOptions: sessionCookieOptions(process.env.NEXT_PUBLIC_APP_URL),
+      cookieOptions: sessionCookieOptions(configuredAppUrl),
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (cookiesToSet, headers) => {

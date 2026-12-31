@@ -149,7 +149,8 @@ Quem decide: [nome]. Substituto: [nome].
 Base: Resolução CD/ANPD nº 15/2024. Validar com o advogado.
 
 ### 8.4 Vercel (ao criar o projeto)
-- [ ] Root Directory `apps/web`. A região `gru1` vem de `apps/web/vercel.json`.
+- [ ] Root Directory `apps/web`. A região `gru1` vem de `apps/web/vercel.json`. `NEXT_PUBLIC_APP_URL` pode ficar vazia: o app usa o endereço que a Vercel dá.
+- [ ] Site de teste: `APP_ENV=teste` e `STAGING_BASIC_AUTH` (senha com 16+ caracteres). Para lançar: política preenchida, `APP_ENV=production` (ou apagar `APP_ENV`) e `STAGING_BASIC_AUTH` vazia.
 - [ ] Variáveis da [10](10-variaveis-ambiente.md). `SUPABASE_SECRET_KEY` como Sensitive; a de produção só em Production.
 - [ ] Deployment Protection na prévia.
 - [ ] Cabeçalhos conferidos no domínio final (HTTPS, HSTS, CSP).
