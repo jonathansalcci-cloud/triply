@@ -1,0 +1,71 @@
+/*
+ * Triply — tema para Tailwind CSS v4.
+ * Uso em apps/web: @import "tailwindcss"; @import "./tokens.css"; @import "./tailwind-theme.css";
+ * Escalas com prefixo "tp-" (ex.: bg-tp-violet-500) para não colidir com as cores padrão do Tailwind.
+ * Semânticos apontam para variáveis de tokens.css e mudam com o tema (ex.: bg-surface, text-fg).
+ */
+@theme {
+  --color-tp-violet-50: #F4EEFF; --color-tp-violet-100: #E8DBFF; --color-tp-violet-200: #D2B8FF; --color-tp-violet-300: #B48BFF;
+  --color-tp-violet-400: #955BFF; --color-tp-violet-500: #7928FF; --color-tp-violet-600: #6516E6; --color-tp-violet-700: #520FBF;
+  --color-tp-violet-800: #3F0C94; --color-tp-violet-900: #2D0A69;
+  --color-tp-cyan-50: #E8F7FF; --color-tp-cyan-100: #CDEEFF; --color-tp-cyan-200: #9BDDFF; --color-tp-cyan-300: #62CBFF;
+  --color-tp-cyan-400: #36C0FF; --color-tp-cyan-500: #16B8FF; --color-tp-cyan-600: #0095DB; --color-tp-cyan-700: #0074AD;
+  --color-tp-cyan-800: #005580; --color-tp-cyan-900: #003A58;
+  --color-tp-orange-50: #FFF4EB; --color-tp-orange-100: #FFE4CC; --color-tp-orange-200: #FFC99A; --color-tp-orange-300: #FFAE6B;
+  --color-tp-orange-400: #FF9F52; --color-tp-orange-500: #FF913D; --color-tp-orange-600: #F07419; --color-tp-orange-700: #C2560A;
+  --color-tp-orange-800: #93400A; --color-tp-orange-900: #66300B;
+  --color-tp-pink-50: #FFEDF6; --color-tp-pink-100: #FFD3E8; --color-tp-pink-200: #FFA8D1; --color-tp-pink-300: #FF79B8;
+  --color-tp-pink-400: #FA4FA2; --color-tp-pink-500: #F52D91; --color-tp-pink-600: #D91679; --color-tp-pink-700: #B00F62;
+  --color-tp-pink-800: #850C4B; --color-tp-pink-900: #5C0A35;
+  --color-tp-ink-0: #FFFFFF; --color-tp-ink-25: #FAFBFE; --color-tp-ink-50: #F4F6FB; --color-tp-ink-100: #E8ECF5;
+  --color-tp-ink-150: #E1E5EF; --color-tp-ink-200: #D3D9E7; --color-tp-ink-300: #B8C2D9; --color-tp-ink-400: #8A96B4;
+  --color-tp-ink-450: #7B87A6; --color-tp-ink-500: #6A7592; --color-tp-ink-550: #5F6A87; --color-tp-ink-600: #4E5874;
+  --color-tp-ink-700: #374160;
+  --color-tp-navy-600: #34497C; --color-tp-navy-700: #22396A; --color-tp-navy-800: #172C55; --color-tp-navy-850: #112347;
+  --color-tp-navy-900: #0D1C3A; --color-tp-navy-950: #08152E;
+
+  --font-brand: "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+}
+
+@theme inline {
+  --color-bg: var(--tp-bg);
+  --color-bg-subtle: var(--tp-bg-subtle);
+  --color-surface: var(--tp-surface);
+  --color-surface-raised: var(--tp-surface-raised);
+  --color-line: var(--tp-border);
+  --color-line-strong: var(--tp-border-strong);
+  --color-fg: var(--tp-text);
+  --color-fg-secondary: var(--tp-text-secondary);
+  --color-fg-muted: var(--tp-text-muted);
+  --color-action: var(--tp-action);
+  --color-action-hover: var(--tp-action-hover);
+  --color-action-pressed: var(--tp-action-pressed);
+  --color-on-action: var(--tp-on-action);
+  --color-link: var(--tp-link);
+  --color-focus: var(--tp-focus);
+  --color-info: var(--tp-info);
+  --color-info-bg: var(--tp-info-bg);
+  --color-success: var(--tp-success);
+  --color-success-bg: var(--tp-success-bg);
+  --color-warning: var(--tp-warning);
+  --color-warning-bg: var(--tp-warning-bg);
+  --color-danger: var(--tp-danger);
+  --color-danger-bg: var(--tp-danger-bg);
+  --color-ai: var(--tp-ai);
+  --color-ai-bg: var(--tp-ai-bg);
+  --color-ai-border: var(--tp-ai-border);
+  --shadow-sm: var(--tp-shadow-sm);
+  --shadow-md: var(--tp-shadow-md);
+  --shadow-lg: var(--tp-shadow-lg);
+  --shadow-ai: var(--tp-shadow-ai);
+}

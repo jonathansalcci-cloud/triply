@@ -1,0 +1,142 @@
+/*
+ * Triply — tokens v0.1 (marca provisória).
+ * Fonte da verdade: tokens.json. Manter os dois em sincronia.
+ * Tema: claro por padrão; escuro com [data-theme="dark"] ou preferência do sistema.
+ */
+:root {
+  /* Marca */
+  --tp-violet: #7928FF;
+  --tp-cyan: #16B8FF;
+  --tp-orange: #FF913D;
+  --tp-pink: #F52D91;
+  --tp-navy: #08152E;
+  --tp-white: #FFFFFF;
+
+  /* Escalas */
+  --tp-violet-50: #F4EEFF; --tp-violet-100: #E8DBFF; --tp-violet-200: #D2B8FF; --tp-violet-300: #B48BFF; --tp-violet-400: #955BFF;
+  --tp-violet-500: #7928FF; --tp-violet-600: #6516E6; --tp-violet-700: #520FBF; --tp-violet-800: #3F0C94; --tp-violet-900: #2D0A69;
+  --tp-cyan-50: #E8F7FF; --tp-cyan-100: #CDEEFF; --tp-cyan-200: #9BDDFF; --tp-cyan-300: #62CBFF; --tp-cyan-400: #36C0FF;
+  --tp-cyan-500: #16B8FF; --tp-cyan-600: #0095DB; --tp-cyan-700: #0074AD; --tp-cyan-800: #005580; --tp-cyan-900: #003A58;
+  --tp-orange-50: #FFF4EB; --tp-orange-100: #FFE4CC; --tp-orange-200: #FFC99A; --tp-orange-300: #FFAE6B; --tp-orange-400: #FF9F52;
+  --tp-orange-500: #FF913D; --tp-orange-600: #F07419; --tp-orange-700: #C2560A; --tp-orange-800: #93400A; --tp-orange-900: #66300B;
+  --tp-pink-50: #FFEDF6; --tp-pink-100: #FFD3E8; --tp-pink-200: #FFA8D1; --tp-pink-300: #FF79B8; --tp-pink-400: #FA4FA2;
+  --tp-pink-500: #F52D91; --tp-pink-600: #D91679; --tp-pink-700: #B00F62; --tp-pink-800: #850C4B; --tp-pink-900: #5C0A35;
+  --tp-navy-600: #34497C; --tp-navy-700: #22396A; --tp-navy-800: #172C55; --tp-navy-850: #112347; --tp-navy-900: #0D1C3A; --tp-navy-950: #08152E;
+  --tp-ink-0: #FFFFFF; --tp-ink-25: #FAFBFE; --tp-ink-50: #F4F6FB; --tp-ink-100: #E8ECF5; --tp-ink-150: #E1E5EF; --tp-ink-200: #D3D9E7;
+  --tp-ink-300: #B8C2D9; --tp-ink-400: #8A96B4; --tp-ink-450: #7B87A6; --tp-ink-500: #6A7592; --tp-ink-550: #5F6A87;
+  --tp-ink-600: #4E5874; --tp-ink-700: #374160;
+
+  /* Gradientes */
+  --tp-gradient-brand: linear-gradient(135deg, #7928FF 0%, #F52D91 55%, #FF913D 100%);
+  --tp-gradient-orbit: linear-gradient(120deg, #16B8FF 0%, #7928FF 100%);
+  --tp-gradient-text-on-dark: linear-gradient(90deg, #B48BFF 0%, #FF79B8 50%, #FFAE6B 100%);
+
+  /* Tipografia */
+  --tp-font-brand: "Poppins", system-ui, sans-serif;
+  --tp-font-text: "Inter", system-ui, sans-serif;
+
+  /* Espaço, raio, tamanho */
+  --tp-space-1: 4px; --tp-space-2: 8px; --tp-space-3: 12px; --tp-space-4: 16px; --tp-space-5: 20px;
+  --tp-space-6: 24px; --tp-space-8: 32px; --tp-space-10: 40px; --tp-space-12: 48px; --tp-space-16: 64px;
+  --tp-radius-xs: 6px; --tp-radius-sm: 10px; --tp-radius-md: 14px; --tp-radius-lg: 20px; --tp-radius-xl: 28px; --tp-radius-pill: 999px;
+  --tp-touch-min: 44px;
+
+  /* Movimento */
+  --tp-duration-fast: 120ms; --tp-duration-base: 200ms; --tp-duration-slow: 320ms;
+  --tp-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tp-ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* Semânticos — tema claro */
+  color-scheme: light;
+  --tp-bg: #FFFFFF;
+  --tp-bg-subtle: #F4F6FB;
+  --tp-surface: #FFFFFF;
+  --tp-surface-raised: #FFFFFF;
+  --tp-border: #E1E5EF;
+  --tp-border-strong: #7B87A6;
+  --tp-text: #08152E;
+  --tp-text-secondary: #4E5874;
+  --tp-text-muted: #5F6A87;
+  --tp-action: #7928FF;
+  --tp-action-hover: #6516E6;
+  --tp-action-pressed: #520FBF;
+  --tp-on-action: #FFFFFF;
+  --tp-link: #6516E6;
+  --tp-focus: #7928FF;
+  --tp-info: #0074AD;      --tp-info-bg: #E8F7FF;
+  --tp-success: #15803D;   --tp-success-bg: #E9F8EF;
+  --tp-warning: #93400A;   --tp-warning-bg: #FFF4EB;
+  --tp-danger: #C21843;    --tp-danger-bg: #FFEDF0;
+  --tp-ai: #520FBF;        --tp-ai-bg: #F4EEFF;      --tp-ai-border: #D2B8FF;
+  --tp-shadow-sm: 0 1px 2px rgba(8, 21, 46, 0.06);
+  --tp-shadow-md: 0 6px 20px rgba(8, 21, 46, 0.08);
+  --tp-shadow-lg: 0 16px 40px rgba(8, 21, 46, 0.12);
+  --tp-shadow-ai: 0 8px 28px rgba(121, 40, 255, 0.45);
+}
+
+/* Semânticos — tema escuro (escolha explícita) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --tp-bg: #08152E;
+  --tp-bg-subtle: #0D1C3A;
+  --tp-surface: #112347;
+  --tp-surface-raised: #172C55;
+  --tp-border: #22396A;
+  --tp-border-strong: #6676A3;
+  --tp-text: #FFFFFF;
+  --tp-text-secondary: #B8C2D9;
+  --tp-text-muted: #8A96B4;
+  --tp-action: #7928FF;
+  --tp-action-hover: #955BFF;
+  --tp-action-pressed: #6516E6;
+  --tp-on-action: #FFFFFF;
+  --tp-link: #B48BFF;
+  --tp-focus: #16B8FF;
+  --tp-info: #16B8FF;      --tp-info-bg: rgba(22, 184, 255, 0.12);
+  --tp-success: #34D399;   --tp-success-bg: rgba(52, 211, 153, 0.12);
+  --tp-warning: #FFAE6B;   --tp-warning-bg: rgba(255, 145, 61, 0.12);
+  --tp-danger: #FF6B8B;    --tp-danger-bg: rgba(255, 107, 139, 0.12);
+  --tp-ai: #D2B8FF;        --tp-ai-bg: rgba(121, 40, 255, 0.15); --tp-ai-border: rgba(149, 91, 255, 0.4);
+  --tp-shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --tp-shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --tp-shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+/* Semânticos — tema escuro (preferência do sistema, sem escolha explícita) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --tp-bg: #08152E;
+    --tp-bg-subtle: #0D1C3A;
+    --tp-surface: #112347;
+    --tp-surface-raised: #172C55;
+    --tp-border: #22396A;
+    --tp-border-strong: #6676A3;
+    --tp-text: #FFFFFF;
+    --tp-text-secondary: #B8C2D9;
+    --tp-text-muted: #8A96B4;
+    --tp-action: #7928FF;
+    --tp-action-hover: #955BFF;
+    --tp-action-pressed: #6516E6;
+    --tp-on-action: #FFFFFF;
+    --tp-link: #B48BFF;
+    --tp-focus: #16B8FF;
+    --tp-info: #16B8FF;      --tp-info-bg: rgba(22, 184, 255, 0.12);
+    --tp-success: #34D399;   --tp-success-bg: rgba(52, 211, 153, 0.12);
+    --tp-warning: #FFAE6B;   --tp-warning-bg: rgba(255, 145, 61, 0.12);
+    --tp-danger: #FF6B8B;    --tp-danger-bg: rgba(255, 107, 139, 0.12);
+    --tp-ai: #D2B8FF;        --tp-ai-bg: rgba(121, 40, 255, 0.15); --tp-ai-border: rgba(149, 91, 255, 0.4);
+    --tp-shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --tp-shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --tp-shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tp-duration-fast: 0ms;
+    --tp-duration-base: 0ms;
+    --tp-duration-slow: 0ms;
+  }
+}

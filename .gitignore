@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente: só o .env.example entra no repositório.
+.env
+.env.*
+!.env.example
+
+# Banco local de testes
+.pg-local/
+
+.DS_Store
+*.log

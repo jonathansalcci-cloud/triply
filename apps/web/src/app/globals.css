@@ -1,0 +1,54 @@
+@import "tailwindcss";
+/* Tokens Triply (cópia de brand/tokens, mantida em packages/ui) */
+@import "../../../../packages/ui/src/styles/tokens.css";
+@import "../../../../packages/ui/src/styles/theme.css";
+
+/* Componentes do design system também geram classes */
+@source "../../../../packages/ui/src";
+
+/* "dark:" vale com data-theme="dark" ou com o sistema escuro quando o usuário não fixou o claro */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-brand: "Poppins", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Campo focado com Tab não fica escondido atrás da barra de navegação fixa (WCAG 2.4.11). */
+    scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+  body {
+    background: var(--tp-bg-subtle);
+    color: var(--tp-text);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-brand);
+  }
+  :focus-visible {
+    outline: 3px solid var(--tp-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

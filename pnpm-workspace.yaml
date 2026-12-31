@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Pacotes que podem rodar script de instalação (o pnpm 10 bloqueia os demais).
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver
+
+# Atualize as bibliotecas (docs/06, item 18), sem pegar versão recém-publicada:
+# pacote sequestrado costuma ser descoberto em poucos dias. 10080 min = 7 dias.
+# Correção de segurança urgente: liberar o pacote em minimumReleaseAgeExclude.
+minimumReleaseAge: 10080

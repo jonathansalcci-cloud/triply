@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Triply — banner do YouTube (2560×1440, área segura 1546×423)</title>
+<style>
+@font-face { font-family: Poppins; font-weight: 500; src: url(../../fonts/poppins/poppins-latin-500-normal.woff2) format("woff2"); }
+html, body { margin: 0; }
+.canvas { position: relative; width: 2560px; height: 1440px; overflow: hidden; background: #08152E; color: #FFFFFF; font-family: Poppins, sans-serif; }
+.pattern { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glow { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%); background: radial-gradient(ellipse, rgba(121, 40, 255, 0.35) 0%, rgba(121, 40, 255, 0) 65%); }
+.safe { position: absolute; left: 507px; top: 508px; width: 1546px; height: 423px; display: flex; align-items: center; justify-content: center; gap: 64px; }
+.logo { height: 170px; }
+.line { width: 2px; height: 150px; background: rgba(255, 255, 255, 0.18); }
+.slogan { font-size: 44px; line-height: 1.3; font-weight: 500; color: #B8C2D9; }
+</style>
+</head>
+<body>
+<div class="canvas">
+<img class="pattern" src="../../graphics/orbit-pattern.svg" alt="">
+<div class="glow"></div>
+<div class="safe">
+<img class="logo" src="../../logo/triply-logo-horizontal-dark-bg.svg" alt="Triply">
+<div class="line"></div>
+<div class="slogan">Sonhe. Planeje. Explore.<br>Viaje Melhor.</div>
+</div>
+</div>
+</body>
+</html>

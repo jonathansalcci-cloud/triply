@@ -1,0 +1,38 @@
+# Atualize as bibliotecas (docs/06, item 18).
+# - Toda segunda, um PR com as versões menores e correções; o CI testa antes de juntar.
+# - Espera 7 dias depois de cada versão sair (igual ao minimumReleaseAge do pnpm):
+#   pacote sequestrado costuma ser descoberto nesse prazo.
+# - Alertas de segurança do GitHub não esperam esse prazo. Se o pnpm recusar a versão
+#   nova, libere o pacote em minimumReleaseAgeExclude (pnpm-workspace.yaml) no próprio PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      menores-e-correcoes:
+        update-types: [minor, patch]
+    ignore:
+      # Os tipos do Node acompanham a versão do Node em produção (22), não a mais nova.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 7
+    groups:
+      acoes:
+        patterns: ["*"]
